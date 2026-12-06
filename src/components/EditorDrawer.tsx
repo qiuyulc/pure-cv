@@ -1,7 +1,7 @@
 import { useRef, useState, type Dispatch, type PointerEvent as ReactPointerEvent, type SetStateAction } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import * as Switch from "@radix-ui/react-switch";
-import { Check, ChevronDown, ChevronUp, GripVertical } from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GripVertical } from "lucide-react";
 import { sectionIds, sectionLabels } from "../resumeConfig";
 import type { Resume, SectionId } from "../types";
 import EditorForm from "./EditorForm";
@@ -119,7 +119,8 @@ export default function EditorDrawer({ resume, setResume, active, setActive, ope
   return (
     <div className="drawer-shell">
       <button type="button" className="drawer-handle" onClick={() => setOpen((current) => !current)} aria-expanded={open} aria-controls="resume-editor">
-        {open ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
+        <span className="drawer-handle-stacked">{open ? <ChevronDown size={18} /> : <ChevronUp size={18} />}</span>
+        <span className="drawer-handle-side">{open ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}</span>
         <span>{open ? "收起编辑区" : "编辑简历"}</span>
       </button>
       <Tabs.Root id="resume-editor" className="editor-drawer" value={active} onValueChange={(value) => setActive(value as SectionId)}>

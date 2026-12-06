@@ -34,6 +34,8 @@ pnpm build
 
 更多功能与数据格式见 [项目文档](docs/README.md)。
 
+版本变化见 [更新日志](CHANGELOG.md)。
+
 ## 数据保存
 
 草稿保存在浏览器的 localStorage。切换域名、浏览器或清除站点数据后不会自动同步，请及时使用“导出 JSON”备份。

@@ -4,6 +4,7 @@ import AppDialogs, { type Notice, type PendingAction } from "./components/AppDia
 import AppHeader from "./components/AppHeader";
 import EditorDrawer from "./components/EditorDrawer";
 import ResumePreview from "./components/ResumePreview";
+import SettingsDialog from "./components/SettingsDialog";
 import TemplateToolbar from "./components/TemplateToolbar";
 import { createBlankResume } from "./data";
 import { loadResume, parseResume, saveResume } from "./storage";
@@ -11,6 +12,7 @@ import { templates } from "./templates/config";
 import { createTemplateRules } from "./templates/rules";
 import type { Resume, SectionId } from "./types";
 import UserGuide from "./components/UserGuide";
+import { loadWorkspaceLayout, saveWorkspaceLayout } from "./workspaceSettings";
 
 export default function App() {
   const [resume, setResume] = useState<Resume>(loadResume);
@@ -21,6 +23,8 @@ export default function App() {
   const [rulesDialogOpen, setRulesDialogOpen] = useState(false);
   const [pdfDialogOpen, setPdfDialogOpen] = useState(false);
   const [guideStep, setGuideStep] = useState<number | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [workspaceLayout, setWorkspaceLayout] = useState(loadWorkspaceLayout);
 
   useEffect(() => {
     try {
@@ -29,6 +33,10 @@ export default function App() {
       showNotice("浏览器未能保存草稿，请导出 JSON 备份。", true);
     }
   }, [resume]);
+
+  useEffect(() => {
+    saveWorkspaceLayout(workspaceLayout);
+  }, [workspaceLayout]);
 
   function showNotice(text: string, error = false) {
     setNotice({ id: crypto.randomUUID(), text, error });
@@ -87,12 +95,13 @@ export default function App() {
     <div className="app-shell" inert={guideStep !== null}>
       <AppHeader
         onGuide={() => { setDrawerOpen(true); setGuideStep(0); }}
+        onSettings={() => setSettingsOpen(true)}
         onNew={() => setPendingAction({ type: "new" })}
         onImportFile={importJson}
         onExportJson={downloadJson}
         onExportPdf={() => setPdfDialogOpen(true)}
       />
-      <main className={"workspace " + (drawerOpen ? "drawer-open" : "drawer-closed")}>
+      <main className={"workspace layout-" + workspaceLayout + " " + (drawerOpen ? "drawer-open" : "drawer-closed")}>
         <aside className="right-pane">
           <TemplateToolbar resume={resume} setResume={setResume} onRulesClick={() => setRulesDialogOpen(true)} />
           <ResumePreview resume={resume} />
@@ -114,6 +123,8 @@ export default function App() {
         onNoticeClose={() => setNotice(null)}
       />
       <UserGuide step={guideStep} onStepChange={setGuideStep} onClose={closeGuide} />
+      <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen}
+        layout={workspaceLayout} onLayoutChange={setWorkspaceLayout} />
     </div>
   );
 }
