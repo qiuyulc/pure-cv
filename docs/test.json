@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "template": "classic",
+  "accent": "#1E3A5F",
+  "profile": {
+    "name": "林知行",
+    "title": "全栈开发 / AI 应用工程师",
+    "email": "linzhixing@example.com",
+    "phone": "139 8888 6666",
+    "location": "杭州",
+    "website": "https://github.com",
+    "additional": []
+  },
+  "summary": "具备扎实的 <b>Rust</b> 与现代前端（<b>React / TypeScript</b>）全栈开发经验，专注于高性能桌面端工具、LLM 工程化落地与纯本地隐私应用设计。擅长从零到一独立推进产品架构设计与性能优化，注重代码可维护性与极致的用户交互体验。",
+  "experience": [
+    {
+      "id": "exp-1",
+      "company": "星图云智科技有限公司",
+      "role": "全栈开发工程师",
+      "start": "2023.04",
+      "end": "至今",
+      "description": "<ul><li>主导企业内部 <b>AI Coding 辅助工作台</b>的前后端架构设计，集成多模型路由与本地上下文索引，使团队日常研发效率提升 <b>35%</b>。</li><li>负责核心业务系统的前端工程化重构，通过虚拟列表与分片渲染优化大数据量表格，首屏加载耗时降低 <b>48%</b>。</li><li>设计并落地统一的数据校验协议与自动化构建流水线，显著减少线上回归缺陷率。</li></ul>"
+    },
+    {
+      "id": "exp-2",
+      "company": "数维互动网络有限公司",
+      "role": "前端开发工程师",
+      "start": "2021.07",
+      "end": "2023.03",
+      "description": "<ul><li>参与低代码表单引擎与可视化报表平台研发，封装 <b>20+</b> 高复用业务组件并编写完整单元测试。</li><li>主导移动端 H5 性能优化与弱网缓存策略改造，核心页面秒开率从 72% 提升至 <b>94%</b>。</li></ul>"
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "school": "浙江工业大学",
+      "degree": "本科",
+      "major": "软件工程",
+      "start": "2017.09",
+      "end": "2021.06",
+      "description": "主修数据结构与算法、操作系统、计算机网络；曾获校级程序设计竞赛二等奖。"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "name": "PureCV · 纯本地智能简历编辑器",
+      "role": "独立开发者",
+      "start": "2026.11",
+      "end": "至今",
+      "link": "https://github.com",
+      "description": "<ul><li>设计并实现零后端、纯浏览器本地存储的简历排版工具，支持<b>经典单栏</b>与<b>现代双栏</b>双模板实时切换及 A4 矢量 PDF 导出。</li><li>首创 <b>AI-Ready 自描述规则协议（pure-cv-template-rules）</b>，支持大模型一键生成结构化 JSON 并无缝导入渲染，内置安全 HTML 标签白名单过滤。</li></ul>"
+    },
+    {
+      "id": "proj-2",
+      "name": "LocalContext · 本地代码上下文打包工具",
+      "role": "独立开发者",
+      "start": "2026.08",
+      "end": "2026.10",
+      "link": "https://github.com",
+      "description": "<ul><li>面向 AI 编程场景开发的轻量级本地工具，支持按 <code>.gitignore</code> 规则快速过滤目录树并一键生成结构化提示词上下文。</li><li>纯本地运行确保源码零泄露，上线后获得社区开发者广泛好评与复用。</li></ul>"
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-1",
+      "name": "编程语言",
+      "items": "TypeScript、JavaScript (ES6+)、Rust、HTML5、CSS3 / Tailwind CSS"
+    },
+    {
+      "id": "skill-2",
+      "name": "前端与桌面端",
+      "items": "React、Vue 3、Vite、Tauri、状态管理、A4 打印排版优化"
+    },
+    {
+      "id": "skill-3",
+      "name": "AI 工程与工具",
+      "items": "Prompt Engineering、Structured Outputs (JSON Schema)、LLM API 集成、Git"
+    }
+  ],
+  "sectionOrder": [
+    "profile",
+    "summary",
+    "experience",
+    "education",
+    "projects",
+    "skills"
+  ],
+  "hiddenSections": []
+}

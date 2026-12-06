@@ -1,0 +1,24 @@
+.template-sidebar { display: flex; flex-direction: column; padding: 0; }
+.template-sidebar .resume-header {
+  margin: 0;
+  padding: 46px 52px 25px;
+  border: 0;
+  background: var(--accent);
+}
+.template-sidebar .resume-identity h1, .template-sidebar .resume-title { color: #fff; }
+.template-sidebar .resume-title { opacity: .82; }
+.template-sidebar .resume-layout { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: minmax(0, 1fr); flex: 1; min-height: 0; }
+.template-sidebar .resume-aside { padding: 35px 24px 40px 30px; background: #f3f6f4; }
+.template-sidebar .resume-aside, .template-sidebar .resume-content { min-height: 0; }
+.template-sidebar .resume-aside-block { margin-bottom: 32px; }
+.template-sidebar .resume-aside-block h2 { font-size: 12px; margin-bottom: 11px; }
+.template-sidebar .resume-aside-block span { display: block; margin-bottom: 8px; color: #51645a; font-size: 10px; overflow-wrap: anywhere; }
+.template-sidebar .resume-aside-block p { margin: 0; color: #49584e; white-space: break-spaces; font-size: 10px; line-height: 1.8; }
+.template-sidebar .resume-content { padding: 35px 43px 40px 36px; min-width: 0; }
+.template-sidebar .resume-section h2 { border-bottom-color: #dce6df; }
+.template-sidebar .resume-entry-head { flex-wrap: wrap; gap: 2px 8px; }
+
+@media print {
+  .template-sidebar { padding: 0; }
+  .template-sidebar .resume-layout { min-height: 0; }
+}

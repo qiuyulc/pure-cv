@@ -1,0 +1,6 @@
+services:
+  pure-cv:
+    image: pure-cv:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SITE_PORT:-18084}:80"

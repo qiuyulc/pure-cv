@@ -1,0 +1,10 @@
+node_modules
+docs
+.git
+.pnpm-store
+.DS_Store
+*.log
+.env*
+*.tsbuildinfo
+deploy/*.sh
+pure-cv.tar.gz

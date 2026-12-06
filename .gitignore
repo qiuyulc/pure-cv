@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.local
+.pnpm-store
+*.tsbuildinfo
+visual-results/
+pure-cv.tar.gz
+deploy/

@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "template": "classic",
+  "accent": "#1E3A5F",
+  "profile": {
+    "name": "陆沉舟",
+    "title": "资深全栈架构师 / AI 工程化负责人",
+    "email": "luchenzhou@example.com",
+    "phone": "138 6666 8888",
+    "location": "上海 / 杭州",
+    "website": "https://github.com",
+    "additional": []
+  },
+  "summary": "<b>10 年</b>大型分布式系统、前端工程化与高并发云原生架构经验，近 3 年深耕 <b>AI Coding 基础设施</b>、多智能体协同编排（Multi-Agent Orchestration）及纯本地隐私计算桌面端应用研发。<br>擅长从零到一主导复杂技术体系演进，具备极强的技术前瞻性与跨团队交付落地能力；曾主导多个千万级日活核心业务系统重构与企业级研发效能平台建设，推动整体研发交付周期缩短 <b>42%</b>，线上系统可用性长期保持在 <b>99.99%</b> 以上。",
+  "experience": [
+    {
+      "id": "exp-01",
+      "company": "星河智算科技有限公司",
+      "role": "AI 工程化与研发效能架构师",
+      "start": "2023.06",
+      "end": "至今",
+      "description": "<ul><li><b>企业级 AI Coding 研发平台架构设计：</b>从零主导公司内部智能研发辅助平台（覆盖 1,200+ 研发人员）的整体架构设计，构建基于 AST 语法树与本地向量索引的代码上下文检索引擎，实现跨仓库依赖精准召回，代码采纳率稳定达到 <b>38.5%</b>。</li><li><b>多模型动态路由与安全网关：</b>设计高可用大模型推理网关，支持主流闭源与私有化部署开源模型的动态负载均衡、Token 限流熔断、敏感代码脱敏过滤及全链路审计，将平均首字响应延迟（TTFT）降低 <b>45%</b>。</li><li><b>自动化代码审查与单测生成流水线：</b>打通 GitLab CI/CD 流水线，基于静态分析规则与 LLM 推理构建 PR 自动审查机器人，累计拦截高危逻辑漏洞与性能隐患 <b>420+ 起</b>，核心模块单元测试覆盖率由 46% 提升至 <b>84%</b>。</li><li><b>端侧本地隐私工具链研发：</b>基于 Rust 与 Tauri 打造跨平台桌面端研发效率套件，实现本地文档解析、结构化 Schema 转换与离线索引，确保核心源码数据零出域。</li></ul>"
+    },
+    {
+      "id": "exp-02",
+      "company": "云帆数科网络技术有限公司",
+      "role": "前端与全栈技术专家（基础架构组）",
+      "start": "2020.04",
+      "end": "2023.05",
+      "description": "<ul><li><b>微前端与低代码企业工作台重构：</b>主导公司核心 SaaS 协作平台的前端架构升级，设计基于 Module Federation 的微前端底座与统一权限沙箱机制，支持 <b>18 个</b>业务子团队独立开发与灰度发布，构建部署耗时从 22 分钟压缩至 <b>3.5 分钟</b>。</li><li><b>海量数据可视化与高性能表格引擎：</b>针对金融风控与供应链看板场景中单页十万级行数据渲染卡顿痛点，自研 Canvas 虚拟滚动表格与 WebWorker 离屏计算调度器，滚动帧率稳定保持在 <b>60 FPS</b>。</li><li><b>跨端组件库与设计系统（Design System）：</b>牵头制定企业级 UI 规范与无障碍交互标准，带领 8 人小组维护包含 <b>65+</b> 高复用基础与业务组件的 Monorepo 仓库，编写完整自动化视觉回归测试。</li><li><b>Node.js BFF 中间层高可用治理：</b>设计多级缓存架构与接口聚合层，解决移动端弱网环境下多接口串行阻塞问题，核心业务首屏可交互时间（TTI）优化 <b>52%</b>。</li></ul>"
+    },
+    {
+      "id": "exp-03",
+      "company": "华创互联信息系统有限公司",
+      "role": "高级软件开发工程师",
+      "start": "2017.07",
+      "end": "2020.03",
+      "description": "<ul><li><b>大型电商中台订单与库存系统开发：</b>参与高并发交易中台核心链路开发，基于分布式事务与消息队列削峰填谷方案，平稳支撑多次大促峰值流量（单秒峰值 <b>1.5 万笔</b>订单创建）。</li><li><b>实时协同文档编辑器研发：</b>基于 CRDT（无冲突复制数据类型）算法实现多人在线协同编辑引擎，支持富文本排版、历史版本回溯与毫秒级光标同步。</li><li><b>自动化监控与前端异常归因平台：</b>搭建全链路前端错误采集与 SourceMap 自动还原系统，结合用户行为轨迹回放，使线上疑难缺陷平均定位时间从 4 小时缩短至 <b>25 分钟</b>。</li></ul>"
+    },
+    {
+      "id": "exp-04",
+      "company": "锐思软件开发工作室",
+      "role": "全栈开发工程师",
+      "start": "2016.07",
+      "end": "2017.06",
+      "description": "<ul><li>负责多个企业级门户网站、CRM 客户管理系统及移动端 WebApp 的全栈交付，独立完成数据库建模、RESTful API 设计与前端响应式界面开发。</li><li>引入自动化构建脚本与容器化部署流程，规范团队代码提交与发布标准。</li></ul>"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-01",
+      "name": "PureCV · 纯本地零后端 AI 简历与文档排版引擎",
+      "role": "项目发起人 / 核心架构师",
+      "start": "2026.06",
+      "end": "至今",
+      "link": "https://github.com",
+      "description": "<ul><li><b>零后端纯本地隐私架构：</b>摒弃传统 SaaS 简历工具强制注册登录与云端存储模式，所有个人履历与配置数据 100% 驻留浏览器本地，支持 JSON 快照一键导入导出。</li><li><b>AI-Ready 自描述规则协议（pure-cv-template-rules）：</b>首创结构化提示词与 JSON Schema 双向映射协议，用户可将规则直接发送给任意大模型生成合规简历数据，无缝导入渲染。</li><li><b>印刷级 A4 分页排版引擎：</b>深度定制 CSS `@media print` 规则与多页续页流式布局，支持经典单栏与现代双栏双模板瞬时切换、CSS 变量动态主题色及安全富文本白名单过滤。</li></ul>"
+    },
+    {
+      "id": "proj-02",
+      "name": "ContextPacker · 跨平台本地代码上下文智能压缩工具",
+      "role": "独立开发者",
+      "start": "2025.11",
+      "end": "2026.05",
+      "link": "https://github.com",
+      "description": "<ul><li><b>智能代码剪枝与 Token 预算控制：</b>集成 Tree-sitter 多语言语法解析器，自动提取函数签名、类型定义与核心注释，在保留完整调用拓扑的前提下将上下文 Token 消耗压缩 <b>60%</b>。</li><li><b>极速本地文件树过滤：</b>兼容多层级 <code>.gitignore</code> 规则与自定义正则匹配，万级文件目录扫描与结构化提示词打包耗时低于 <b>120ms</b>。</li></ul>"
+    },
+    {
+      "id": "proj-03",
+      "name": "FlowGrid · 企业级低代码流程与报表编排平台",
+      "role": "技术负责人",
+      "start": "2022.01",
+      "end": "2023.04",
+      "link": "https://github.com",
+      "description": "<ul><li><b>可视化 DAG 节点编排引擎：</b>基于 SVG 与 HTML5 Canvas 混合渲染架构实现千级节点流程图编辑器，支持快捷键批量操作、自动对齐吸附与无限画布缩放。</li><li><b>JSON Schema 动态表单与校验器：</b>实现跨字段联动规则引擎与自定义组件插件机制，支撑公司内部 <b>120+</b> 审批与数据填报业务快速上线，减少 <b>70%</b> 重复页面开发工作量。</li></ul>"
+    },
+    {
+      "id": "proj-04",
+      "name": "DocSync · 轻量级端到端加密Markdown协同知识库",
+      "role": "核心开发者",
+      "start": "2019.05",
+      "end": "2020.02",
+      "link": "https://github.com",
+      "description": "<ul><li>基于 WebCrypto API 实现客户端本地 AES-GCM 端到端加密，确保云端仅存储密文数据，保障个人与团队技术文档绝对隐私。</li><li>支持离线编辑与 IndexedDB 增量同步队列，断网恢复后自动完成冲突合并。</li></ul>"
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-01",
+      "school": "同济大学",
+      "degree": "硕士",
+      "major": "软件工程",
+      "start": "2014.09",
+      "end": "2016.06",
+      "description": "研究方向：分布式计算与人机交互工程；发表 CCF 推荐会议论文 1 篇，获研究生学业一等奖学金。"
+    },
+    {
+      "id": "edu-02",
+      "school": "南京航空航天大学",
+      "degree": "本科",
+      "major": "计算机科学与技术",
+      "start": "2010.09",
+      "end": "2014.06",
+      "description": "主修数据结构、编译原理、操作系统、数据库系统原理；获 ACM-ICPC 亚洲区域赛铜奖。"
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-01",
+      "name": "编程语言",
+      "items": "TypeScript、JavaScript (ES2024)、Rust、Python、Go、HTML5、CSS3 / SCSS / Tailwind CSS"
+    },
+    {
+      "id": "skill-02",
+      "name": "前端与桌面端框架",
+      "items": "React 19、Vue 3、Next.js、Vite、Tauri、Electron、微前端架构（Module Federation）、Canvas / SVG 图形渲染"
+    },
+    {
+      "id": "skill-03",
+      "name": "后端与分布式系统",
+      "items": "Node.js、NestJS、PostgreSQL、Redis、Kafka、Docker、Kubernetes、Nginx 性能调优"
+    },
+    {
+      "id": "skill-04",
+      "name": "AI 工程化与前沿技术",
+      "items": "LLM Prompt Engineering、JSON Schema 结构化输出、RAG 向量检索、Tree-sitter AST 分析、Multi-Agent 工作流编排"
+    },
+    {
+      "id": "skill-05",
+      "name": "工程规范与质量保障",
+      "items": "Monorepo 架构设计、Playwright / Vitest 自动化测试、CI/CD 流水线治理、Web 性能优化与安全防护"
+    }
+  ],
+  "sectionOrder": [
+    "profile",
+    "summary",
+    "experience",
+    "projects",
+    "education",
+    "skills"
+  ],
+  "hiddenSections": []
+}
