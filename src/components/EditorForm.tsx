@@ -14,10 +14,11 @@ function itemTitle(section: RepeatSection, item: Item, index: number) {
   return (item as unknown as Record<string, string>)[definition.titleKey!] || definition.label + " " + (index + 1);
 }
 
-export default function EditorForm({ resume, setResume, active }: {
+export default function EditorForm({ resume, setResume, active, selectedItemId }: {
   resume: Resume;
   setResume: Dispatch<SetStateAction<Resume>>;
   active: SectionId;
+  selectedItemId?: string;
 }) {
   function updateProfile(field: keyof Omit<Profile, "additional">, value: string) {
     setResume((current) => ({ ...current, profile: { ...current.profile, [field]: value } }));
@@ -116,7 +117,8 @@ export default function EditorForm({ resume, setResume, active }: {
         ) : (
           <div className="form-stack">
             {activeItems.map((item, index) => (
-              <div className="item-editor" key={item.id}>
+              <div className={"item-editor" + (selectedItemId === item.id ? " is-preview-selected" : "")}
+                key={item.id} data-editor-item={`${active}:${item.id}`}>
                 <div className="item-editor-head">
                   <div className="item-editor-title"><GripVertical size={16} /><strong>{itemTitle(active, item, index)}</strong></div>
                   <div className="item-actions">

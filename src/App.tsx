@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import AppDialogs, { type Notice, type PendingAction } from "./components/AppDialogs";
 import AppHeader from "./components/AppHeader";
@@ -25,6 +25,7 @@ export default function App() {
   const [guideStep, setGuideStep] = useState<number | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [workspaceLayout, setWorkspaceLayout] = useState(loadWorkspaceLayout);
+  const [editTarget, setEditTarget] = useState<{ section: SectionId; itemId?: string; request: number } | null>(null);
 
   useEffect(() => {
     try {
@@ -37,6 +38,30 @@ export default function App() {
   useEffect(() => {
     saveWorkspaceLayout(workspaceLayout);
   }, [workspaceLayout]);
+
+  useLayoutEffect(() => {
+    if (!editTarget || active !== editTarget.section) return;
+    const pane = document.querySelector<HTMLElement>(".editor-pane");
+    if (!pane) return;
+    const key = `${editTarget.section}:${editTarget.itemId}`;
+    const item = editTarget.itemId
+      ? Array.from(pane.querySelectorAll<HTMLElement>("[data-editor-item]")).find((element) => element.dataset.editorItem === key)
+      : null;
+    pane.scrollTop = item
+      ? pane.scrollTop + item.getBoundingClientRect().top - pane.getBoundingClientRect().top - 20
+      : 0;
+  }, [active, editTarget]);
+
+  function openEditor(section: SectionId, itemId?: string) {
+    setDrawerOpen(true);
+    setActive(section);
+    setEditTarget((current) => ({ section, itemId, request: (current?.request || 0) + 1 }));
+  }
+
+  function changeSection(section: SectionId) {
+    setActive(section);
+    setEditTarget(null);
+  }
 
   function showNotice(text: string, error = false) {
     setNotice({ id: crypto.randomUUID(), text, error });
@@ -104,9 +129,11 @@ export default function App() {
       <main className={"workspace layout-" + workspaceLayout + " " + (drawerOpen ? "drawer-open" : "drawer-closed")}>
         <aside className="right-pane">
           <TemplateToolbar resume={resume} setResume={setResume} onRulesClick={() => setRulesDialogOpen(true)} />
-          <ResumePreview resume={resume} />
+          <ResumePreview resume={resume} onEdit={openEditor} />
         </aside>
-        <EditorDrawer resume={resume} setResume={setResume} active={active} setActive={setActive} open={drawerOpen} setOpen={setDrawerOpen} />
+        <EditorDrawer resume={resume} setResume={setResume} active={active} onSectionChange={changeSection}
+          selectedItemId={editTarget?.section === active ? editTarget.itemId : undefined}
+          open={drawerOpen} setOpen={setDrawerOpen} />
       </main>
       <AppDialogs
         pendingAction={pendingAction}

@@ -1,4 +1,4 @@
-import { useRef, useState, type Dispatch, type PointerEvent as ReactPointerEvent, type SetStateAction } from "react";
+import { useLayoutEffect, useRef, useState, type Dispatch, type PointerEvent as ReactPointerEvent, type SetStateAction } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import * as Switch from "@radix-ui/react-switch";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GripVertical } from "lucide-react";
@@ -8,11 +8,12 @@ import EditorForm from "./EditorForm";
 
 type DropPosition = { target: SectionId; side: "before" | "after" };
 
-export default function EditorDrawer({ resume, setResume, active, setActive, open, setOpen }: {
+export default function EditorDrawer({ resume, setResume, active, onSectionChange, selectedItemId, open, setOpen }: {
   resume: Resume;
   setResume: Dispatch<SetStateAction<Resume>>;
   active: SectionId;
-  setActive: Dispatch<SetStateAction<SectionId>>;
+  onSectionChange: (section: SectionId) => void;
+  selectedItemId?: string;
   open: boolean;
   setOpen: Dispatch<SetStateAction<boolean>>;
 }) {
@@ -22,6 +23,16 @@ export default function EditorDrawer({ resume, setResume, active, setActive, ope
   const tabsRef = useRef<HTMLDivElement>(null);
   const dragPreviewRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ section: SectionId; pointerId: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const tabs = tabsRef.current;
+    const selected = tabs?.querySelector<HTMLElement>(".drawer-tab-item.is-active");
+    if (!tabs || !selected) return;
+    const viewport = tabs.getBoundingClientRect();
+    const item = selected.getBoundingClientRect();
+    if (item.left < viewport.left) tabs.scrollLeft -= viewport.left - item.left;
+    else if (item.right > viewport.right) tabs.scrollLeft += item.right - viewport.right;
+  }, [active, open]);
 
   function moveSection(id: SectionId, direction: -1 | 1) {
     setResume((current) => {
@@ -123,14 +134,14 @@ export default function EditorDrawer({ resume, setResume, active, setActive, ope
         <span className="drawer-handle-side">{open ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}</span>
         <span>{open ? "收起编辑区" : "编辑简历"}</span>
       </button>
-      <Tabs.Root id="resume-editor" className="editor-drawer" value={active} onValueChange={(value) => setActive(value as SectionId)}>
+      <Tabs.Root id="resume-editor" className="editor-drawer" value={active} onValueChange={(value) => onSectionChange(value as SectionId)}>
         <div className="drawer-top">
           <div className="drawer-title"><span className="eyebrow">工作区</span><strong>简历内容</strong></div>
           <Tabs.List ref={tabsRef} className="drawer-tabs" aria-label="简历模块" data-guide="editor-tabs">
             {resume.sectionOrder.map((section) => (
               <div
                 key={section}
-                className={"drawer-tab-item" + (dragSource === section ? " is-dragging" : "") + (dropPosition?.target === section ? " is-drop-target" : "")}
+                className={"drawer-tab-item" + (active === section ? " is-active" : "") + (dragSource === section ? " is-dragging" : "") + (dropPosition?.target === section ? " is-drop-target" : "")}
                 data-section-id={section}
                 data-drop-side={dropPosition?.target === section ? dropPosition.side : undefined}
                 role="presentation"
@@ -177,7 +188,7 @@ export default function EditorDrawer({ resume, setResume, active, setActive, ope
           )}
           <span className="drawer-save"><Check size={14} /> 自动保存</span>
         </div>
-        <EditorForm resume={resume} setResume={setResume} active={active} />
+        <EditorForm resume={resume} setResume={setResume} active={active} selectedItemId={selectedItemId} />
       </Tabs.Root>
     </div>
   );

@@ -16,7 +16,7 @@ export function visibleSections(resume: Resume) {
 export function ResumeHeader({ resume, showContacts }: { resume: Resume; showContacts?: boolean }) {
   const contacts = showContacts ? contactValues(resume.profile) : [];
   return (
-    <header className="resume-header">
+    <header className="resume-header" data-edit-section="profile" role="button" tabIndex={0} title="编辑基本信息">
       <div className="resume-identity">
         <h1>{resume.profile.name || "你的姓名"}</h1>
         <p className="resume-title">{resume.profile.title || "目标职位"}</p>
@@ -40,7 +40,7 @@ function PreviewEntry({
 }) {
   if (!heading && !subtitle && !hasRichText(description || "")) return null;
   return (
-    <div className="resume-entry" data-page-item={id}>
+    <div className="resume-entry" data-page-item={id} role="button" tabIndex={0} title="编辑此条目">
       <div className="resume-entry-head">
         <strong>{heading || subtitle}</strong>
         {dates && <span>{dates}</span>}
@@ -61,8 +61,8 @@ export function ResumeSection({ section, resume }: { section: SectionId; resume:
   if (section === "summary") {
     if (!hasRichText(resume.summary)) return null;
     return (
-      <section className="resume-section resume-summary">
-        <h2>{sectionLabels.summary}</h2>
+      <section className="resume-section resume-summary" data-edit-section="summary">
+        <h2 role="button" tabIndex={0} title="编辑个人简介">{sectionLabels.summary}</h2>
         <div className="resume-rich" dangerouslySetInnerHTML={{ __html: richTextHtml(resume.summary) }} />
       </section>
     );
@@ -75,8 +75,8 @@ export function ResumeSection({ section, resume }: { section: SectionId; resume:
   }[section];
   if (!hasContent) return null;
   return (
-    <section className="resume-section">
-      <h2>{sectionLabels[section]}</h2>
+    <section className="resume-section" data-edit-section={section}>
+      <h2 role="button" tabIndex={0} title={`编辑${sectionLabels[section]}`}>{sectionLabels[section]}</h2>
       {section === "experience" && resume.experience.map((item) => (
         <PreviewEntry key={item.id} id={section + ":" + item.id} heading={item.company} subtitle={item.role} dates={dateRange(item.start, item.end)} description={item.description} />
       ))}
@@ -87,7 +87,7 @@ export function ResumeSection({ section, resume }: { section: SectionId; resume:
         <PreviewEntry key={item.id} id={section + ":" + item.id} heading={item.name} subtitle={item.role} dates={dateRange(item.start, item.end)} description={item.description} link={item.link} />
       ))}
       {section === "skills" && resume.skills.map((item) => (
-        <div className="resume-skill" key={item.id} data-page-item={section + ":" + item.id}>
+        <div className="resume-skill" key={item.id} data-page-item={section + ":" + item.id} role="button" tabIndex={0} title="编辑此条目">
           <strong>{item.name}</strong>
           <span>{item.items}</span>
         </div>

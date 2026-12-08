@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import { paginateResume } from "../pagination";
+import { sectionIds } from "../resumeConfig";
 import ResumePaper from "../templates/ResumePaper";
-import type { Resume } from "../types";
+import type { Resume, SectionId } from "../types";
 
 type PagedPreviewer = import("pagedjs").Previewer;
 
@@ -15,7 +16,7 @@ function destroyPreviewer(previewer: PagedPreviewer) {
   previewer.polisher.destroy();
 }
 
-export default function ResumePreview({ resume }: { resume: Resume }) {
+export default function ResumePreview({ resume, onEdit }: { resume: Resume; onEdit: (section: SectionId, itemId?: string) => void }) {
   const usePaged = resume.template === "classic";
   const hostRef = useRef<HTMLDivElement>(null);
   const sourceRef = useRef<HTMLDivElement>(null);
@@ -24,6 +25,25 @@ export default function ResumePreview({ resume }: { resume: Resume }) {
   const activePreviewer = useRef<PagedPreviewer | null>(null);
   const [scale, setScale] = useState(1);
   const [pageCount, setPageCount] = useState(1);
+
+  function openEditor(target: EventTarget | null) {
+    if (!(target instanceof Element)) return;
+    const item = target.closest<HTMLElement>("[data-page-item]")?.dataset.pageItem;
+    const section = item?.split(":", 1)[0] || target.closest<HTMLElement>("[data-edit-section]")?.dataset.editSection;
+    if (!section || !sectionIds.includes(section as SectionId)) return;
+    onEdit(section as SectionId, item?.slice(section.length + 1));
+  }
+
+  function handlePreviewClick(event: MouseEvent<HTMLDivElement>) {
+    openEditor(event.target);
+  }
+
+  function handlePreviewKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    if (!(event.target instanceof HTMLElement) || event.target.getAttribute("role") !== "button") return;
+    event.preventDefault();
+    openEditor(event.target);
+  }
 
   useEffect(() => {
     const host = hostRef.current;
@@ -138,10 +158,11 @@ export default function ResumePreview({ resume }: { resume: Resume }) {
       </div>
       <div className={"paper-stage" + (usePaged ? " paged-preview" : "")} style={{ "--accent": resume.accent } as CSSProperties}>
         <div className="paper-stack" style={{ width: 794 * scale, height: (pageCount * 1123 + (pageCount - 1) * 18) * scale }}>
-          <div ref={pagesRef} className="paper-pages" style={{ transform: `scale(${scale})` }} />
+          <div ref={pagesRef} className="paper-pages" style={{ transform: `scale(${scale})` }}
+            onClick={handlePreviewClick} onKeyDown={handlePreviewKeyDown} />
         </div>
       </div>
-      <div ref={sourceRef} className="paper-source" aria-hidden="true"><ResumePaper resume={resume} /></div>
+      <div ref={sourceRef} className="paper-source" aria-hidden="true" inert><ResumePaper resume={resume} /></div>
     </div>
   );
 }

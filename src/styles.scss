@@ -564,6 +564,7 @@ body { overflow: hidden; }
   padding: 0 6px;
   border-radius: 5px;
 }
+.drawer-tab-item.is-active { background: #e4f0e8; }
 .drawer-tab-item.is-dragging { opacity: .42; background: #f0f5f1; }
 .drawer-tab-item.is-drop-target { background: #e8f4eb; }
 .drawer-tab-item.is-drop-target::before {
@@ -628,7 +629,7 @@ body { overflow: hidden; }
 }
 .drawer-tab:hover { color: #245d4e; }
 .drawer-tab[data-state="active"] { color: #246354; font-weight: 700; }
-.drawer-tab:focus-visible { outline: none; background: #edf3ef; border-radius: 4px; }
+.drawer-tab:focus-visible { outline: none; }
 .drawer-save { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; flex: none; color: #849188; font-size: 11px; }
 .drawer-save svg { color: #3f9071; }
 .editor-pane { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; border: 0; background: #fff; }
@@ -638,6 +639,7 @@ body { overflow: hidden; }
 .form-stack { gap: 15px; }
 .field-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .item-editor { border-radius: 5px; }
+.item-editor.is-preview-selected { border-color: #6a9d80; box-shadow: 0 0 0 2px #d9eadf; }
 .visibility-switch { position: relative; width: 31px; height: 18px; padding: 2px; border: 0; border-radius: 10px; background: #c9d1ca; }
 .visibility-switch[data-state="checked"] { background: #287259; }
 .visibility-thumb { display: block; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #10241733; transition: transform .15s; }
@@ -660,6 +662,15 @@ body { overflow: hidden; }
 .resume-rich p, .resume-rich li { break-inside: avoid; }
 .resume-entry-description { margin-top: 7px; color: #424e48; line-height: 1.8; }
 .resume-aside-block .resume-rich { color: #49584e; font-size: 10px; line-height: 1.8; }
+
+@media screen {
+  .paper-pages [data-edit-section], .paper-pages [data-page-item] { cursor: pointer; }
+  .paper-pages :is(.resume-header, .resume-aside-block, .resume-summary, .resume-section > h2, .resume-entry, .resume-skill):hover {
+    outline: 1px solid #74a78a;
+    outline-offset: 3px;
+  }
+  .paper-pages [role="button"]:focus-visible { outline: 2px solid #246354; outline-offset: 3px; }
+}
 
 @media (min-width: 951px) {
   .workspace.layout-side { display: grid; grid-template-columns: minmax(360px, 40%) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
